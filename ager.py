@@ -2,33 +2,32 @@ import datetime
 
 def main():
     
-    
     def ager():
         
-        #ottengo la data attuale
+        # ottengo la data attuale
         
         today = datetime.date.today()
-        print(f"Oggi è il {today.strftime('%d/%m/%Y')}! Controlliamo la tua età.\n")
+        print(f"Today is {today.strftime('%d/%m/%Y')}! Let's check your age.\n")
 
         # 1. Acquisizione dell'età dichiarata con validazione 
         
         while True:
             try:
-                eta_dichiarata = int(input("Quanti anni hai? "))
+                eta_dichiarata = int(input("How old are you? "))
                 if 0 <= eta_dichiarata <= 120:
                     break
-                print("Inserisci un'età reale (tra 0 e 120).")
+                print("Please enter a valid age (between 0 and 120).")
             except ValueError:
-                print("Errore: inserisci un numero intero valido.")
+                print("Error: please enter a valid whole number.")
 
         # 2. Acquisizione e validazione della data di nascita
         while True:
-            data_str = input("Inserisci la tua data di nascita in formato GG/MM/AAAA: ")
+            data_str = input("Enter your date of birth in DD/MM/YYYY format: ")
             
             try:
                 info = data_str.split("/")
                 if len(info) != 3:
-                    print("Formato errato. Usa gli slash (es. 15/08/2011).")
+                    print("Incorrect format. Use slashes (e.g., 15/08/2011).")
                     continue
                     
                 giornoU = int(info[0])
@@ -40,18 +39,18 @@ def main():
                 
                 # Controllo logico: niente viaggi nel tempo
                 if data_nascita > today:
-                    print("Non puoi essere nato nel futuro!")
+                    print("You can't be born in the future!")
                     continue
                     
                 break 
 
             except ValueError:
-                print("I dati inseriti non compongono una data valida. Riprova.")
+                print("The data entered does not form a valid date. Please try again.")
 
         # Usando gli attributi di datetime sottraiamo l'anno
         eta_reale = today.year - data_nascita.year
         
-        # Uso una tupla booleana per controllare tutto cone eleganza
+        # Uso una tupla booleana per controllare tutto con eleganza
         ha_compiuto_gli_anni = (today.month, today.day) >= (data_nascita.month, data_nascita.day)
         
         if not ha_compiuto_gli_anni:
@@ -59,9 +58,9 @@ def main():
 
         # 3. Riscontro finale lineare e leggibile
         if eta_reale == eta_dichiarata:
-            print(f"\n[SUCCESSO] Età confermata! I tuoi conti tornano: hai {eta_reale} anni.")
+            print(f"\n[SUCCESS] Age verified! Your numbers match: you are {eta_reale} years old.")
         else:
-            print(f"\n[ATTENZIONE] I conti non tornano: dai tuoi dati risulti avere {eta_reale} anni, non {eta_dichiarata}!")
+            print(f"\n[WARNING] The numbers don't match: based on your data, you are {eta_reale} years old, not {eta_dichiarata}!")
 
     ager()
 
