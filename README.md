@@ -7,7 +7,7 @@
 <img src="https://img.shields.io/github/license/alessioparolini2011/age-calculator?style=for-the-badge" alt="License">
 <img src="https://img.shields.io/github/stars/alessioparolini2011/age-calculator?style=for-the-badge&logo=github" alt="Stars">
 
-*A collection of small, practical, and clean Python tools built to solve everyday problems and sharpen programming skills.*
+
 
 </div>
 
