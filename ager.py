@@ -62,6 +62,12 @@ def main():
         else:
             print(f"\n[WARNING] The numbers don't match: based on your data, you are {eta_reale} years old, not {eta_dichiarata}!")
 
+
+        return eta_reale, data_nascita
+
+    
     ager()
+
+
 
 main()

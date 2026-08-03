@@ -1,4 +1,4 @@
-# This is Ager. 
+# This is AgeCalculator. 
 
 ### Now you can check and save your users birth data with a simple function. 
 
